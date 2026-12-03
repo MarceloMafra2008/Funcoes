@@ -1,0 +1,52 @@
+#include <stdio.h>
+int gabarito(char aluno[5], char gab[5])
+{
+    int i, contacerto=0;
+    
+    for(i=0; i<5; i++)
+    {
+        if(aluno[i] == gab[i])
+        {
+            contacerto ++;
+        }
+    }
+    
+    return contacerto;
+}
+
+
+int main()
+{
+    char aluno[10][5], i, j;
+    char resp[5], gaba[5]={'a','b','c','d','e'};
+    
+    
+    for(i=0; i<10; i++)
+    {
+        
+        for(j=0; j<5; j++)
+        {
+            printf("\nAluno [%d], resposta da questao [%d]:", i + 1, j + 1);
+            scanf(" %c", &aluno[i][j]);
+            while(aluno[i][j] != 'a' && aluno[i][j] != 'b' && aluno[i][j] != 'c' && aluno[i][j] != 'd' && aluno[i][j] != 'e')
+            {
+                printf("\nInsira novamente! modelo de resposta incorreto");
+                printf("\nInsira apenas letras de: A ate E");
+                printf("\nAluno [%d], resposta da questao [%d]:", i + 1, j + 1);
+                scanf(" %c", &aluno[i][j]);
+            }
+        }
+    }
+    for(i=0; i<10; i++)
+        {
+            if(gabarito(aluno[i], gaba) == 5)
+            {
+                printf("\nAluno[%d] gabaritou!", i + 1);
+            }
+            else
+            {
+                printf("\nAluno[%d], acertou: %d", i + 1, gabarito(aluno[i], gaba));
+            }
+            
+        }
+}
